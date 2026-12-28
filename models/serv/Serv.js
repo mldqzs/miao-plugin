@@ -15,6 +15,7 @@ import avocadoApi from './api/AvocadoApi.js'
 import enkaHSRApi from './api/EnkaHSRApi.js'
 import mysPanelApi from './api/MysPanelApi.js'
 import mysPanelHSRApi from './api/MysPanelHSRApi.js'
+import { customGsApi, customSrApi } from './api/CustomApi.js'
 
 const apis = {
   aqing: aqingApi,
@@ -27,7 +28,9 @@ const apis = {
   mysPanel: mysPanelApi,
   avocado: avocadoApi,
   enkaHSR: enkaHSRApi,
-  mysPanelHSR: mysPanelHSRApi
+  mysPanelHSR: mysPanelHSRApi,
+  customGs: customGsApi,
+  customSr: customSrApi
 }
 
 const servs = {}
@@ -60,18 +63,22 @@ const Serv = {
     }
 
     // 如果指定了序号，则返回对应服务。0和1已前置判断
-    // 原神：0自动，1喵，2Enka，3MiniGG，4Hutao，5米游社，6AQing
-    // 星铁：0自动，1喵，2Mihomo，3Avocado，4EnkaHSR，5米游社，6AQingHSR
+    // 原神：0自动，1喵，2Enka，3MiniGG，4Hutao，5米游社，6AQing，7自定义
+    // 星铁：0自动，1喵，2Mihomo，3Avocado，4EnkaHSR，5米游社，6AQingHSR，7自定义
     let servKey = isGs ? {
       2: 'enka',
       3: 'mgg',
       4: 'hutao',
-      6: 'aqing'
+      5: 'mysPanel',
+      6: 'aqing',
+      7: 'customGs'
     } : {
       2: 'homo',
       3: 'avocado',
       4: 'enkaHSR',
-      6: 'aqingHSR'
+      5: 'mysPanelHSR',
+      6: 'aqingHSR',
+      7: 'customSr'
     }
     if (servKey[servIdx]) {
       return Serv.serv(servKey[servIdx])
