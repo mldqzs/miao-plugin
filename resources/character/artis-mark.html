@@ -3,6 +3,8 @@
 {{block 'css'}}
 <link rel="stylesheet" type="text/css" href="{{_res_path}}/character/profile-detail.css" />
 <link rel="stylesheet" type="text/css" href="{{_res_path}}/character/artis-mark.css" />
+<link rel="stylesheet" href="{{_res_path}}/common/kitty.css"/>
+<link rel="stylesheet" href="{{_res_path}}/character/profile-kitty.css"/>
 {{/block}}
 
 {{set talent = data.talent}}
@@ -11,21 +13,22 @@
 
 
 {{block 'main'}}
+{{set relicName = game === 'sr' ? '遗器' : '圣遗物'}}
 {{set ad = artisDetail}}
 <div class="profile-cont game-{{game}}">
   <div class="basic">
     <div class="main-pic" style="background-image:url({{_imgUrl(splash||imgs?.splash)}})"></div>
     <div class="detail">
-      <div class="char-name">{{data.displayName}}</div>
+      <div class="char-name{{if data.displayName?.length > 5}} long-name{{/if}}">{{data.displayName}}</div>
       <div class="char-lv">UID {{uid}} - Lv.{{data.level}}
-        <span class="cons cons-{{data.cons}} {{data.exCons ? 'has-ex-cons' : ''}}">{{data.cons}}命</span>
+        <span class="cons cons-{{data.cons}} {{data.exCons ? 'has-ex-cons' : ''}}">{{data.cons}}{{game === 'sr' ? '魂' : '命'}}</span>
       </div>
       <div class="cont">
         <div class="item arti-stat">
           <div class="arti-class-title">评分规则：{{charCfg.classTitle}}</div>
           <div class="arti-stat-ret">
-            <div><strong class="mark-{{artisDetail.markClass}}">{{ad.markClass}}</strong><span>圣遗物评级</span></div>
-            <div><strong>{{ad.mark}}</strong><span>圣遗物总分</span></div>
+            <div><strong class="mark-{{artisDetail.markClass}}">{{ad.markClass}}</strong><span>{{relicName}}评级</span></div>
+            <div><strong>{{ad.mark}}</strong><span>{{relicName}}总分</span></div>
           </div>
         </div>
       </div>
@@ -163,7 +166,7 @@
   <!-- 位置规则 -->
   <div class="cont">
     <div class="cont-title">
-      圣遗物评分计算
+      {{relicName}}评分计算
     </div>
     <div class="cont-table mark-table">
       <div class="tr thead">
@@ -214,13 +217,13 @@
     </div>
     <ul class="cont-msg">
       <li><strong>总分对齐比例:
-        </strong>根据<strong>{{data.displayName}}</strong>不同圣遗物位置可选词条及评分，计算理论最高原始词条总分。为使不同角色不同位置最终总分对齐，规定圣遗物满分为66分。理论总分对齐比例
+        </strong>根据<strong>{{data.displayName}}</strong>不同{{relicName}}位置可选词条及评分，计算理论最高原始词条总分。为使不同角色不同位置最终总分对齐，规定{{relicName}}满分为66分。理论总分对齐比例
         = 66 / 理论最高原始分 * 100%
       </li>
       <li><strong>最优主词缀比例:
-        </strong>对主词条词缀非最优的圣遗物进行评分惩罚。若装备的圣遗物主词条不是当前位置的最高权重主词条或元素杯属性不符，则依据权重差值比例进行分数扣减，最多扣减50%。主词缀为充能时不进行扣减
+        </strong>对主词条词缀非最优的{{relicName}}进行评分惩罚。若装备的{{relicName}}主词条不是当前位置的最高权重主词条或元素杯属性不符，则依据权重差值比例进行分数扣减，最多扣减50%。主词缀为充能时不进行扣减
       </li>
-      <li><strong>最终得分：</strong>圣遗物最终得分 = 原始总分 * 总分对齐比例 * 最优主词缀比例</li>
+      <li><strong>最终得分：</strong>{{relicName}}最终得分 = 原始总分 * 总分对齐比例 * 最优主词缀比例</li>
       <li><strong>得分级别：</strong>MAX(&gt;56分) / ACE(&gt;49分) / SSS(&gt;42分) / SS(&gt;35分) / S(&gt;28分) / A / B / C / D
       </li>
     </ul>
@@ -228,11 +231,11 @@
 
 
   <div class="cont">
-    <div class="cont-title">圣遗物评分补充说明</div>
+    <div class="cont-title">{{relicName}}评分补充说明</div>
     <ul class="cont-msg">
-      <li>圣遗物评分的目标是对角色圣遗物词条进行一个快速的评估，一般来说评分更高的圣遗物可能会更匹配角色</li>
-      <li>但实际情况下圣遗物各词条的提升并非线性，且需考虑各的词条平衡，故评分仅供参考，请勿过分追求高评分</li>
-      <li>如需更精准的词条评估请使用 <strong>#{{data.displayName}}伤害</strong>命令进行伤害及词条侧重分析</li>
+      <li>{{relicName}}评分的目标是对角色{{relicName}}词条进行一个快速的评估，一般来说评分更高的{{relicName}}可能会更匹配角色</li>
+      <li>但实际情况下{{relicName}}各词条的提升并非线性，且需考虑各的词条平衡，故评分仅供参考，请勿过分追求高评分</li>
+      <li>如需更精准的词条评估请使用 <strong>{{game === 'sr' ? '*' : '#'}}{{data.displayName}}伤害</strong>命令进行伤害及词条侧重分析</li>
       <li>当前评分为<strong>喵喵版评分规则</strong>，根据角色实际需求侧重，对不同角色会使用不同的评分逻辑。</li>
       <li>喵喵逻辑与通用的评分不同，请勿横向比较分值。当前评分逻辑仍在完善中，如有问题请反馈给喵喵</li>
       <li>目前为角色通用逻辑，后期会补充同角色不同流派（例如血牛钟离、暴力芭芭拉）的判定及评分逻辑，以使评分更加精准</li>

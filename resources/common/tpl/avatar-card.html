@@ -3,7 +3,7 @@
 {{set weapon = avatar.weapon || {} }}
 {{set artis = avatar.artisSet || {} }}
 {{set artisImgs = artis.imgs || [] }}
-{{set talentMap = ['a','e','q'] }}
+{{set talentMap = $data[1].game === 'sr' && avatar?.talent?.t ? ['a','e','q','t'] : ['a','e','q'] }}
 
 <div class="avatar-card elem-{{avatar.elem}} avatar-{{avatar.name}} card-{{cardType||'mini'}} {{avatar.is_popularity ? 'is-popularity' : ''}}" style="--avatar-name-length:{{(avatar.abbr || '').length || 1}}">
   <div class="card">

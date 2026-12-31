@@ -87,6 +87,7 @@ let Avatar = {
     // 渲染图像
     let msgRes = await e.reply([await Common.render('character/character-card', {
       saveId: uid,
+      isSr: char.isSr,
       uid,
       bg,
       widthStyle: `<style>html,body,#container{width:${width}px} ${imgCss}</style>`,

@@ -4,6 +4,7 @@
 <link rel="stylesheet" type="text/css" href="{{_res_path}}/common/common.css"/>
 <link rel="stylesheet" type="text/css" href="{{_res_path}}/character/character-card.css"/>
 {{@widthStyle}}
+<link rel="stylesheet" href="{{_res_path}}/common/kitty.css"/>
 {{/block}}
 
 {{block 'main'}}
@@ -12,7 +13,7 @@
     <div class="char-name">
       <strong>{{data.sName||data.name}}</strong>
       {{if data.fetter}} <span class="fetter fetter{{data.fetter}}"></span> {{/if}}
-      {{if typeof(data.cons)!=='undefined'}} <span class="cons cons-{{data.cons}} {{data.exCons ? 'has-ex-cons' : ''}}">{{data.cons}}命</span> {{/if}}
+      {{if typeof(data.cons)!=='undefined'}} <span class="cons cons-{{data.cons}} {{data.exCons ? 'has-ex-cons' : ''}}">{{data.cons}}{{isSr ? '魂' : '命'}}</span> {{/if}}
     </div>
     <div class="char-lv">
       <span>Uid:{{uid}}</span>
@@ -30,15 +31,16 @@
         <strong>{{w.name.length > 4 ? (w.abbr||w.name) : w.name}}</strong>
         <div class="star star-{{w.star}}"></div>
         <div>Lv.{{w.leve || w.level}} <span
-            class="affix affix-{{w.affix}}">精{{w.affix}}</span></div>
+            class="affix affix-{{w.affix}}">{{isSr ? '叠' : '精'}}{{w.affix}}</span></div>
       </div>
     </div>
 
     {{set talent = data.talent }}
-    {{set keys = ['a','e','q'] }}
+    {{set keys = isSr ? ['a','e','q','t'] : ['a','e','q'] }}
     {{ if talent && talent.a && talent.a.level}}
     <div class="cont talent-cont elem-{{data.elem}}">
       {{each keys key}}
+      {{if talent[key]}}
       <div class="talent-item">
         <div class="talent-icon
                {{talent[key].level > talent[key].original ? `talent-plus`:``}}
@@ -49,6 +51,7 @@
         </div>
 
       </div>
+      {{/if}}
       {{/each}}
     </div>
     {{else}}
@@ -58,7 +61,7 @@
     {{/if}}
 
     <div class="cont artis-cont right-line">
-      {{set idxs = [1,2,3,4,5] }}
+      {{set idxs = isSr ? [1,2,3,4,5,6] : [1,2,3,4,5] }}
       <div class="artis-list">
         {{each idxs idx}}
         {{if data.artis && data.artis[idx]}}
@@ -73,7 +76,7 @@
 
         {{/each}}
       </div>
-      <div class="artis-sets">{{data.artisSet?.sName||'圣遗物'}}</div>
+      <div class="artis-sets">{{data.artisSet?.sName||(isSr ? '遗器' : '圣遗物')}}</div>
     </div>
   </div>
 

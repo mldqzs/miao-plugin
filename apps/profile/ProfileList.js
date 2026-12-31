@@ -271,6 +271,7 @@ const ProfileList = {
     // 渲染图像
     const img = await Common.render('character/profile-list', {
       save_id: uid,
+      game: player.game,
       uid,
       chars,
       suggestChar,

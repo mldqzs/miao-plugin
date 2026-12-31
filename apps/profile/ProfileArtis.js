@@ -101,6 +101,7 @@ export async function profileArtisList (e) {
   // 渲染图像
   return await Common.render('character/artis-list', {
     save_id: uid,
+    game,
     uid,
     artis,
     artisKeyTitle

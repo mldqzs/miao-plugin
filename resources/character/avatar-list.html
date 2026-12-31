@@ -3,6 +3,7 @@
 {{block 'css'}}
 <link rel="stylesheet" type="text/css" href="{{_res_path}}/character/avatar-list.css"/>
 <link rel="stylesheet" type="text/css" href="{{_res_path}}/common/tpl.css?v=1.0"/>
+<link rel="stylesheet" href="{{_res_path}}/common/kitty.css"/>
 {{/block}}
 
 
@@ -76,7 +77,7 @@
   <div class="cont-title">角色列表</div>
   <div class="avatar-list">
     {{each avatars avatar idx}}
-    <% include(_tpl_path+'/avatar-card.html', [avatar,{_res_path, cardType:'mini'}]) %>
+    <% include(_tpl_path+'/avatar-card.html', [avatar,{_res_path, game, cardType:'mini'}]) %>
     {{/each}}
   </div>
   <div class="cont-footer cont-notice">

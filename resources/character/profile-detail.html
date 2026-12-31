@@ -2,6 +2,8 @@
 
 {{block 'css'}}
 <link rel="stylesheet" type="text/css" href="{{_res_path}}/character/profile-detail.css"/>
+<link rel="stylesheet" href="{{_res_path}}/common/kitty.css"/>
+<link rel="stylesheet" href="{{_res_path}}/character/profile-kitty.css"/>
 {{/block}}
 
 {{set weapon = data.weapon}}
@@ -12,13 +14,17 @@
 {{set gameHash = game === 'gs' ? '#':'*' }}
 
 {{block 'main'}}
+{{set relicName = game === 'sr' ? '遗器' : '圣遗物'}}
 <div class="profile-cont game-{{game}}">
   <div class="basic">
+    {{if mode === 'profile' && imgs.qFace}}
+    <div class="star-sticker" style="background-image:url({{_res_path}}{{imgs.qFace}})"></div>
+    {{/if}}
     <div class="main-pic" style="background-image:url({{_imgUrl(costumeSplash||imgs?.splash)}})"></div>
     <div class="detail">
-      <div class="char-name">{{data.name}}</div>
+      <div class="char-name{{if data.name?.length > 5}} long-name{{/if}}">{{data.name}}</div>
       <div class="char-lv">UID {{uid}} - Lv.{{data.level}}
-        <span class="cons cons-{{data.cons}} {{data.exCons ? 'has-ex-cons' : ''}}">{{data.cons}}命</span></div>
+        <span class="cons cons-{{data.cons}} {{data.exCons ? 'has-ex-cons' : ''}}">{{data.cons}}{{game === 'sr' ? '魂' : '命'}}</span></div>
       <div>
         {{if mode !== 'weapon'}}
         {{if game === 'gs'}}
@@ -68,7 +74,7 @@
             {{else}}
             <div class="value2">
               <span class="base {{attr[key+'Base'] === '0.0%' ? 'zero':''}}">{{attr[key+'Base']}}</span>
-              <span class="plus">+{{attr[key+'Plus']}}</span>
+              <span class="plus">{{if !(''+attr[key+'Plus']).startsWith('-')}}+{{/if}}{{attr[key+'Plus']}}</span>
             </div>
             {{/if}}
 
@@ -139,18 +145,18 @@
   </div>
   {{/if}}
 
-  <!-- 【 武器+圣遗物列表】 -->
+  <!-- 武器与装备 -->
   <div class="profile-detail">
     {{if game === 'sr'}}
     <!-- 【 星铁 天赋+行迹 】 -->
     {{if hsr_paths === '记忆'}}
-    {{set talentMap = {a: '普攻', e: '战技', t:'天赋', q: '爆发', me: '忆灵技', mt: '忆灵天赋'} }}
+    {{set talentMap = {a: '普攻', e: '战技', t:'天赋', q: '终结技', me: '忆灵技', mt: '忆灵天赋'} }}
     <div class="sr-talent memosprite">
     {{else if hsr_paths === '欢愉'}}
-    {{set talentMap = {a: '普攻', e: '战技', t:'天赋', q: '爆发', xe: '欢愉技'} }}
+    {{set talentMap = {a: '普攻', e: '战技', t:'天赋', q: '终结技', xe: '欢愉技'} }}
     <div class="sr-talent memosprite">
     {{else}}
-    {{set talentMap = {a: '普攻', e: '战技', t:'天赋', q: '爆发'} }}
+    {{set talentMap = {a: '普攻', e: '战技', t:'天赋', q: '终结技'} }}
     <div class="sr-talent">
     {{/if}}
       <div class="char-talents left">
@@ -220,8 +226,8 @@
     <div class="cont arti-mark-cont">
       <div class="arti-stat">
         <div class="arti-stat-ret">
-          <div><span>圣遗物总分{{if ad.markDiff}}<em class="snap-diff {{ad.markDiff.cls}}">{{ad.markDiff.text}}</em>{{/if}}</span><strong>{{ad.mark}}</strong></div>
-          <div><span>圣遗物评级</span><strong class="mark-{{ad.markClass}}">{{ad.markClass}}</strong></div>
+          <div><span>{{relicName}}总分{{if ad.markDiff}}<em class="snap-diff {{ad.markDiff.cls}}">{{ad.markDiff.text}}</em>{{/if}}</span><strong>{{ad.mark}}</strong></div>
+          <div><span>{{relicName}}评级</span><strong class="mark-{{ad.markClass}}">{{ad.markClass}}</strong></div>
         </div>
         <div class="arti-class-title">评分规则：{{ad.classTitle}}</div>
       </div>
@@ -244,7 +250,7 @@
           </ul>
         </div>
         <div class="dmg-desc arti-notice">
-          评分为<strong>喵喵版规则</strong>，仅供参考与娱乐。可使用<strong>{{gameHash}}{{data.abbr}}圣遗物</strong>来查看评分详情
+          评分为<strong>喵喵版规则</strong>，仅供参考与娱乐。可使用<strong>{{gameHash}}{{data.abbr}}{{relicName}}</strong>来查看评分详情
         </div>
       </div>
     </div>
@@ -392,10 +398,10 @@
       <div class="cont-footer dmg-desc">
         <ul>
           <li>
-            大数字的含义为圣遗物副词条置换后<strong>平均伤害</strong>的变化，下方的详情数字为<strong>平均伤害</strong>/<strong>暴击伤害</strong>。
+            大数字的含义为{{relicName}}副词条置换后<strong>平均伤害</strong>的变化，下方的详情数字为<strong>平均伤害</strong>/<strong>暴击伤害</strong>。
           </li>
           <li>关于<strong>平均伤害</strong>：是将暴击率计算在内的伤害期望，能反映综合的输出能力，不等于实际伤害数字。</li>
-          <li>可用于评估当前面板下圣遗物副词条的侧重方向。实际游戏情况更加复杂，结果供参考~</li>
+          <li>可用于评估当前面板下{{relicName}}副词条的侧重方向。实际游戏情况更加复杂，结果供参考~</li>
           <li>如需更换计算的伤害类型，可使用命令 <strong>{{gameHash}}{{data.abbr}}伤害+序号</strong>来切换，序号参见伤害计算板块</li>
         </ul>
       </div>

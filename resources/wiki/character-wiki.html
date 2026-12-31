@@ -4,6 +4,7 @@
 <link rel="stylesheet" type="text/css" href="{{_res_path}}/common/tpl.css"/>
 <link rel="stylesheet" type="text/css" href="{{_res_path}}/character/profile-detail.css"/>
 <link rel="stylesheet" type="text/css" href="{{_res_path}}/wiki/character-wiki.css"/>
+<link rel="stylesheet" href="{{_res_path}}/common/kitty.css"/>
 {{/block}}
 
 {{set weapon = data.weapon}}
@@ -93,7 +94,7 @@
   </div>
   {{/if}}
 
-  <div class="talent-notice">输入<strong>#{{data.abbr}}天赋、#{{data.abbr}}{{if data.isSr}}星魂{{else}}命座{{/if}}</strong>可查看详细天赋/{{if data.isSr}}星魂{{else}}命座{{/if}}信息</div>
+  <div class="talent-notice">输入<strong>{{data.isSr ? '*' : '#'}}{{data.abbr}}{{data.isSr ? '行迹、*' : '天赋、#'}}{{data.abbr}}{{if data.isSr}}星魂{{else}}命座{{/if}}</strong>可查看详细{{data.isSr ? '行迹' : '天赋'}}/{{if data.isSr}}星魂{{else}}命座{{/if}}信息</div>
   {{set weapons = usage.weapons || [] }}
   {{if weapons.length >0}}
   <div class="cont">

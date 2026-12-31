@@ -3,12 +3,14 @@
 {{block 'css'}}
 <link rel="stylesheet" type="text/css" href="{{_res_path}}/character/rank-profile-list.css"/>
 {{@bodyContainerStyle}}
+<link rel="stylesheet" href="{{_res_path}}/common/kitty.css"/>
 {{/block}}
 
 {{set talentMap = game === 'sr' ? (isMemosprite ? {a: '普攻', e: '战技', t:'天赋', q: '爆发', me: '忆灵技', mt: '忆灵天赋'} : (isJoy ? {a: '普攻', e: '战技', t:'天赋', q: '爆发', xe: '欢愉技'} : {a: '普攻', e: '战技', t:'天赋', q: '爆发'})) : {a: '普攻', e: '战技', q: '爆发'} }}
 {{set gameHash = game === 'gs' ? '#':'*' }}
 
 {{block 'main'}}
+{{set relicName = game === 'sr' ? '遗器' : '圣遗物'}}
 <div class="head-box">
   <div class="title">{{title}}</div>
 </div>
@@ -25,16 +27,16 @@
           以期望伤害（计算暴击率的平均伤害，不代表实际伤害值）为排序的群内排名
         </li>
         <li>
-          <i class="group-rank-icon mark-icon"></i><strong>圣遗物评分排名：</strong>
-          基于角色评分规则进行圣遗物评分。评分规则为线性规则，无法体现词条平衡等实际因素，评分仅供娱乐
+          <i class="group-rank-icon mark-icon"></i><strong>{{relicName}}评分排名：</strong>
+          基于角色评分规则进行{{relicName}}评分。评分规则为线性规则，无法体现词条平衡等实际因素，评分仅供娱乐
         </li>
         <li>
           <i class="group-rank-icon mark-icon"></i><strong>双爆排名：</strong>
-          以圣遗物的双爆（包括头）为排序的群内排名
+          以{{relicName}}的双爆（包括头）为排序的群内排名
         </li>
         <li>
           <i class="group-rank-icon mark-icon"></i><strong>加权有效词条排名：</strong>
-          以圣遗物的加权有效词条（按照喵喵权重加权）为排序的群内排名
+          以{{relicName}}的加权有效词条（按照喵喵权重加权）为排序的群内排名
         </li>
         <li>
           <strong>排名范围：</strong>
@@ -108,7 +110,7 @@
         </div>
         <div class="info">
           {{if w}}
-          <span class="cons cons-{{w.affix+1}}">精{{w.affix}}</span> Lv.{{w.leve || w.level}}
+          <span class="cons cons-{{w.affix+1}}">{{game === 'sr' ? '叠' : '精'}}{{w.affix}}</span> Lv.{{w.leve || w.level}}
           {{/if}}
         </div>
       </div>

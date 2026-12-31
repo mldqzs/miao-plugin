@@ -1,0 +1,126 @@
+@import "../common/kitty.css";
+
+/* 战报标题与卡片 */
+html, body { background: #ffe0ec; }
+#container .head-box {
+  width: auto;
+  margin: 14px 13px 20px 10px;
+  align-items: center;
+  color: var(--ink);
+  text-shadow: none;
+}
+#container .head-box .title { padding-bottom: 0; white-space: normal; }
+#container .head-box .title span { font-size: 21px; color: var(--plum); }
+#container .head-box .uid { padding: 0; color: var(--ink); }
+#container .head-box .genshin-logo {
+  width: 74px;
+  height: 50px;
+  top: auto;
+  bottom: -4px;
+  background: url("../character/imgs/profile-kitty.svg") center / contain no-repeat;
+}
+#container .head-box:has(.uid):after {
+  content: "";
+  position: absolute;
+  right: 25%;
+  bottom: -5px;
+  width: 78px;
+  height: 53px;
+  background: url("../character/imgs/profile-kitty.svg") center / contain no-repeat;
+}
+#container .info_box > .cont { margin-bottom: 18px; }
+#container .cont-body { color: var(--ink); text-shadow: none; }
+#container .cont-title { background: #ffdaea; color: var(--berry); }
+#container .cont-msg { border-radius: 12px; }
+#container .cont-msg li { line-height: 1.65; }
+#container .cont-table .tr:nth-child(odd) { background: #fff1f6; }
+#container .cont-table .tr:nth-child(even) { background: #fffafb; }
+#container .cont-table .tr > div { text-shadow: none; color: var(--ink); background: none; }
+#container .cont-table .thead > div, #container .cont-table .tr .title {
+  background: #ffdaea;
+  color: var(--berry);
+}
+
+/* 深渊高光与分间记录 */
+.abyss-stat-cont { margin-bottom: 13px; }
+.abyss-stat .cont:nth-child(odd), .hard-highlights .hard-record { background: #ffe6f0; }
+.abyss-stat .cont:nth-child(even) { background: #ebe2ff; }
+.abyss-stat .stat-title, .hard-record .stat-title, .card-stat .title {
+  background: linear-gradient(105deg,#fff7fbea,#ffe6f1de);
+  text-shadow: none;
+  color: var(--ink);
+}
+.abyss-stat .stat-title strong, .hard-record .stat-title strong, .card-stat .title strong {
+  color: var(--berry);
+  text-shadow: none;
+}
+.abyss-stat .stat-msg {
+  background: #69365de6;
+  color: white;
+  text-shadow: none;
+}
+.abyss-stat .stat-msg .msg strong { color: #ffda90; text-shadow: none; }
+.abyss-title, .role-title, .hard-title { color: var(--ink); text-shadow: none; }
+.abyss-title strong, .role-title strong, .hard-title strong { color: var(--berry); }
+.abyss-title:before, .role-title:before {
+  content: "";
+  display: inline-block;
+  width: 25px;
+  height: 19px;
+  margin-right: 6px;
+  background: var(--bow);
+  vertical-align: middle;
+  transform: rotate(-12deg);
+}
+.abyss-title .abyss-star { color: var(--plum); }
+.abyss-star:before, .abyss-level .star { filter: drop-shadow(0 1px 1px #b95782); }
+.abyss-floor-team .line { background: #efa3c3; }
+.abyss-detail { background: #ffedf5; border-top: 2px dashed #ffbfd5; }
+.abyss-level:nth-child(even) { background: #f5edff; }
+.abyss-level .title { color: var(--berry); }
+.abyss-level .time { color: #825676; }
+.abyss-level .avatars .avatar-list.up:after { background: #d699bc; }
+#container .avatar-card .avatar-info, #container .avatar-card .avatar-info strong { color: var(--ink); text-shadow: none; }
+
+/* 幽境危战和幻想真境剧诗 */
+#container .hard-overview .overview-item, #container .role-overview .cont {
+  background: #fff9fc;
+  color: var(--ink);
+  box-shadow: var(--rim);
+  border-radius: 15px;
+}
+#container :is(.overview-item,.overview-label,.hard-record,.hard-boss-meta,.record-progress) strong,
+#container .role-section-title, #container .hard-battle-time > span {
+  color: var(--berry);
+  text-shadow: none;
+}
+#container :is(.overview-label,.record-label,.round-time,.hard-desc-label,.empty-text,.enemy-empty,.role-team-empty,.hard-team-empty,.record-empty,.hard-enemy-level),
+#container .overview-item > span, #container .role-section-title > span,
+#container :is(.record-progress,.overview-item,.overview-label,.hard-battle-time) small {
+  color: #794f79;
+  text-shadow: none;
+}
+#container :is(.role-blessings,.role-support,.role-medals,.hard-enemy) { background: #ffe8f2; }
+#container .blessing-level { background: var(--plum); color: white; }
+#container .blessing-item.is-zero .blessing-level { background: #eee4f2; color: #855e7c; }
+
+/* 配队、排行和圣牌 */
+#container :is(.rank-title,.line_box,.team-count,.no-label,.char-list .index) { color: var(--berry); }
+#container .card-list :is(.card,.item), #container .char-list .avatar:nth-child(odd) { background: #ffe5f0; color: var(--ink); text-shadow: none; }
+#container .card-list :is(.num_name,.name,.lvl) { color: var(--ink); text-shadow: none; }
+#container .char-list .th, #container .char-list .th div { color: var(--berry); background: #ffdaea; text-shadow: none; }
+#container .exchange-user, #container .exchange-summary { background: #fff9fc; box-shadow: var(--rim); }
+#container .exchange-user :is(.user-title,.trade-direction) { background: #ffe2ef; }
+#container :is(.exchange-summary,.exchange-user) :is(span,strong,.rank,.match-count,.card-info) { color: var(--ink); text-shadow: none; }
+#container .trade-lane.receive .trade-direction strong { color: #17695f; }
+#container .trade-lane.provide .trade-direction strong { color: var(--berry); }
+#container .abyss-title .abyss-star:before, #container .abyss-level .star {
+  filter: brightness(0) saturate(100%) invert(36%) sepia(32%) saturate(1979%) hue-rotate(284deg);
+}
+#container .char-list .cons-pct > div { mix-blend-mode: normal; text-shadow: none; }
+#container .char-list .avatar:not(.th) .cons-pct > div { color: white; text-shadow: 0 1px 2px #402244; }
+#container .trade-card .card-image-container { background: #ffdeec; }
+#container .trade-card .card-image-container .empty-image strong { color: var(--berry); }
+#container .hard-chall-desc li span[style*="color"] { color: var(--berry) !important; }
+#container .hard-overview, #container .role-overview { margin-bottom: 18px; }
+#container .copyright .version { color: var(--plum); }

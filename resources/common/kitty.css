@@ -1,0 +1,230 @@
+/* 草莓猫咪手帐 · 原神角色与养成 */
+#container {
+  --ink: #593c61;
+  --berry: #ba376c;
+  --plum: #7551a8;
+  --pink: #ed689a;
+  --bow: url("../character/imgs/profile-bow.svg") center / contain no-repeat;
+  --rim: 0 0 0 3px white, 0 4px 0 3px #e9a7c0, 0 8px 12px #bf628533;
+  background:
+    linear-gradient(90deg, #fff5 50%, transparent 50%) 0 0 / 32px 32px,
+    linear-gradient(#fff5 50%, transparent 50%) 0 0 / 32px 32px,
+    linear-gradient(#ffcadc, #ffe0e7 40%, #f3d3ee);
+  color: var(--ink);
+}
+.cont-title:not(:has(.filter-title,.area)):before {
+  content: "";
+  display: inline-block;
+  width: 23px;
+  height: 20px;
+  vertical-align: middle;
+  margin-right: 8px;
+  transform: rotate(-15deg);
+  background: radial-gradient(ellipse 7px 5px at 50% 74%,var(--pink) 90%, transparent),
+              radial-gradient(ellipse 2.6px 3.6px at 12% 43%,var(--pink) 85%, transparent),
+              radial-gradient(ellipse 2.6px 3.6px at 37% 20%,var(--pink) 85%, transparent),
+              radial-gradient(ellipse 2.6px 3.6px at 65% 20%,var(--pink) 85%, transparent),
+              radial-gradient(ellipse 2.6px 3.6px at 89% 43%,var(--pink) 85%, transparent);
+}
+
+/* 图鉴、天赋、养成与角色列表 */
+.container > .copyright, #container > .uid, .grow-head, .grow-notice,
+.talent-notice, .profile-cont .char-list .name {
+  text-shadow: none;
+  color: var(--ink);
+}
+.container .cont, .container .talent-box, .container .data-box {
+  background: #fffcf9;
+  color: var(--ink);
+  border-radius: 19px;
+  text-shadow: none;
+  box-shadow: var(--rim);
+}
+.container .cont-title {
+  color: var(--berry);
+  background: #ffdae8;
+  border: 0;
+  text-shadow: none;
+  box-shadow: none;
+}
+.container .cont-title span, .container .cont-title .filter-hint,
+.container .cont-footer, .container .cont-footer span, .container .cont-body {
+  color: var(--ink);
+  text-shadow: none;
+  background: transparent;
+}
+.container .head-box:not(:has(.head-detail)), .grow-head {
+  background: #fff9fbed;
+  border-radius: 22px;
+  padding: 12px 18px;
+  margin-bottom: 18px;
+  box-shadow: var(--rim);
+}
+.container .head-box :is(.title,.label,.uid,.title span,.title small,.label span),
+.grow-head .grow-name span, .container .filter-title, .container .cont-msg strong,
+.container .grow-target :is(strong,i,em,span), .container .grow-done {
+  color: var(--berry);
+  text-shadow: none;
+}
+.head-box > .title:before, .grow-head:after, .char-title .char-name strong:before {
+  content: "";
+  background: var(--bow);
+  display: inline-block;
+  width: 40px;
+  height: 32px;
+  margin-right: 8px;
+  vertical-align: middle;
+  transform: rotate(-15deg);
+}
+.grow-head:after { margin-left: auto; width: 75px; height: 50px; background: url("../character/imgs/profile-kitty.svg") center / contain no-repeat; }
+.grow-head .grow-face, .char-list .char-icon { border-radius: 50%; box-shadow: 0 0 0 3px #ffbad3; }
+.grow-head ~ .cont, .info_box .cont, .profile-cont:has(.char-list) .cont { margin-bottom: 17px; }
+.container .mat-card { background: #ffe7f1; border-radius: 14px; box-shadow: 0 2px #ebb6ce; }
+.container .mat-name { color: var(--ink); }
+.container .mat-num, .material-list .item-card .item-title { background: #884766df; text-shadow: none; }
+.container .filter-help .help-table, .container .help-table :is(.th,.td,.item-desc) { background: transparent; color: var(--ink); }
+.container .filter-help .help-table .tr:nth-child(even) { background: #fff0f6; }
+.container .filter-help .help-table :is(strong,.item-cmd,.th) { color: var(--berry); }
+.container .avatar-card .card { background: #ffeaf1; border-radius: 15px; box-shadow: 0 2px 0 #e699bd; }
+
+/* 角色资料与突破材料 */
+.basic:has(.char-meta):after { display: none; }
+.basic:has(.char-meta) .main-pic { mask-image: linear-gradient(black 78%,transparent); }
+.char-meta .cont { margin-bottom: 11px; }
+.char-meta .cont-title { padding: 5px 12px; }
+.char-meta .char-attr, .char-meta .char-attr li { background: transparent; box-shadow: none; text-shadow: none; border: none; }
+.char-meta .char-attr li:nth-child(odd) { background: #fff0f5; }
+.char-meta ul.char-attr li strong { color: var(--berry); }
+.char-meta ul.char-attr li span { color: var(--ink); }
+.basic .char-title .char-name, .basic .char-desc {
+  color: var(--berry);
+  background: none;
+  -webkit-text-fill-color: currentColor;
+  -webkit-text-stroke: 0;
+  filter: none;
+  text-shadow: 0 2px white, 2px 0 white, -2px 0 white, 0 -2px white;
+}
+.basic .char-title .char-name:before { content: ""; display: inline-block; width: 42px; height: 33px; background: var(--bow); vertical-align: middle; }
+.basic .char-desc { color: var(--ink); background: #fffafbf5; max-width: 350px; border-radius: 14px; padding: 5px 10px; letter-spacing: 0; }
+.basic .material-list { background: #fff9fbeb; border-radius: 18px; box-shadow: var(--rim); }
+.material-list .num, .wiki-cont .talent-notice strong { color: var(--berry); text-shadow: none; }
+.wiki-cont .cont { margin-bottom: 14px; }
+.wiki-cont .char-holding { background: #744c74; color: white; }
+
+/* 天赋与命座 */
+.head-box:has(.head-detail) { box-shadow: none; background-position: center; border-radius: 0 0 36px 36px; }
+.head-box:has(.head-detail):before { content:""; position:absolute; inset:0; background: linear-gradient(125deg,#ffdaed80,#ffeff6f5 64%); }
+.head-box .head-detail { color: var(--ink); text-shadow: none; }
+.head-detail .name { color: var(--berry); }
+.head-box .head { background: #fff3fb; border-color: white; box-shadow: var(--rim); }
+.head-box .head:after, .talent-line .talent-icon:after {
+  content: ""; position: absolute; right: -10px; bottom: -6px;
+  width: 54px; height: 41px; background: var(--bow); transform: rotate(15deg);
+}
+.head-box .data-box .tab-label { background: #b94276; border-radius: 20px; }
+.data-box .data_line_item + .data_line_item { border-left: 2px dashed #ffcbdf; }
+.data-box .num, .talent-info .talent-name, .talent-desc h3 { color: var(--berry); }
+.data-box .label, .talent-desc i { color: #805b80; }
+.container .talent-detail { background: none; }
+.talent-line .talent-icon {
+  background: radial-gradient(circle,#af5584,#f69dbe 51%,white 52% 56%,#ffbed6 57% 59%,transparent 60%);
+}
+.talent-line .talent-icon:after { width: 40px; height: 30px; right: 8px; bottom: 8px; }
+.talent-line + .talent-line { border-top: 2px dashed #ffc3d7; padding-top: 20px; margin-top: 12px; }
+.talent-line + .talent-line .talent-icon { top: 10px; }
+.talent-line .talent-info { color: var(--ink); }
+.talent-desc nobr, .talent-desc span[style*="color"] { color: var(--plum) !important; background: #f2eaff; border-radius: 5px; }
+.talent-common-info > div { box-shadow: none; }
+.talent-common-info > div strong, .talent-table .tr .th { background: #ffdfeb; color: var(--berry); }
+.talent-common-info > div span, .talent-table .tr .td { background: #fff6fa; color: var(--ink); }
+.talent-table .tr:nth-child(even) .td { background: #ffecf4; }
+.talent-table .talent-name span.unit { color: #865872; }
+.talent-table .tr :is(.td,.th) { text-shadow: none; box-shadow: inset 0 0 0 1px #ffffffa0; }
+
+/* 角色图片卡，保留自选背景与原有的横竖布局 */
+#container:has(img.bg) .char-title { color: var(--berry); text-shadow: none; background: #fff7fbec; border-radius: 0 0 30px 0; box-shadow: var(--rim); }
+#container:has(img.bg) .char-title .char-name:after { display: none; }
+#container:has(img.bg) .char-lv { color: var(--ink); }
+#container .char-detail.cont { background: #ffedf5ed; box-shadow: var(--rim); }
+#container .char-detail > .cont { background: transparent; box-shadow: none; color: var(--ink); text-shadow: none; }
+#container .char-detail .weapon-info strong, #container .char-detail .artis-sets { color: var(--berry); text-shadow: none; }
+#container:has(img.bg) .copyright { color: white; background: #83496de6; text-shadow: none; }
+#container:has(img.bg) .copyright.data-source { background: none; }
+#container .char-detail .talent-icon { background: radial-gradient(circle,#b45388 44%,white 46% 50%,transparent 51%); }
+.container .filter-help .cont-title { flex-wrap: wrap; justify-content: flex-start; gap: 4px; }
+.container .filter-help .cont-title span { margin-left: auto; }
+.container .filter-help .dim-table :is(.th,.td) { color: var(--ink); background: #fff0f680; }
+.container .avatar-card { box-shadow: 0 2px 3px #cb8cad66; }
+.container .avatar-card .talent-item { background: white; opacity: 1; color: var(--ink); }
+.container .avatar-card .talent-item.talent-crown { background: #ffbad4; color: #792550; box-shadow: none; }
+.container .avatar-card .talent-item.talent-plus { color: var(--plum); }
+.container .cont-notice, .container .cont-notice strong, .container .cont-notice span { background: #ffedf5; color: var(--ink); text-shadow: none; }
+.container .city-cont { background: #fff9fa; box-shadow: var(--rim); }
+.container .base_info .id:before { background: var(--pink); }
+.container .city-cont .cont-title { color: var(--berry); }
+#profile-stat .avatar.tr.thead { background: #ffdeed !important; }
+#profile-stat .avatar.tr.thead > div { color: var(--berry) !important; }
+#profile-stat .avatar.tr:nth-child(even) { background: #fff2f7; }
+#profile-stat .char-list-item { margin-bottom: 10px; }
+#profile-stat .char-list-item :is(.name,.dmg-title,.dmg-value,.info,.idx-icon:not(.idx-1,.idx-2,.idx-3)) { color: var(--ink); text-shadow: none; }
+#profile-stat .char-list-item .line:before { background: #f2c4d6; }
+.head-box .head-top .title:before { content: "♥ "; color: var(--pink); }
+.container .head-meta, .container .head-meta strong { color: var(--ink); text-shadow: none; }
+.container .snapshot-list :is(.list-table,.cmd-table) { background: #fffbfc; }
+.container .snapshot-list :is(.list-table,.cmd-table) .tr:nth-child(even) { background: #fff0f6; }
+.container .snapshot-list .list-table .tr.th-row { background: #f3e8ff; }
+.container .snapshot-list :is(.th,.td,.snap-name,.cmd-code,.cmd-desc,.auto-tag) { color: var(--ink); }
+.container .snapshot-diff .cont { color: #fff7fc; background: #614060; }
+.container .snapshot-diff .cont-title { color: var(--berry); }
+/* 列表提示与快照的装备信息 */
+.container .ck-notice { color: var(--ink); background: #fff9fb; padding: 6px; border-radius: 14px; }
+.container .ck-notice strong, .container .cont-msg strong { color: var(--berry); }
+.container .cont .cont-msg, .container .cont .cont-msg li { color: var(--ink); background: #ffeff6; text-shadow: none; }
+#profile-stat .avatar.tr.thead > div { background: #ffdeed; }
+.container .snapshot-diff .char-title :is(.char-name,.char-lv,.char-set-sub,.char-right) { color: var(--ink); }
+.container .snapshot-diff .char-title:before { display: none; }
+.container .snapshot-diff .char-body { color: white; }
+.container .snapshot-diff .notice-cont { background: #ffeff6; }
+.head-box .data-box:before {
+  content: "";
+  position: absolute;
+  right: 24px;
+  top: -62px;
+  width: 100px;
+  height: 68px;
+  background: url("../character/imgs/profile-kitty.svg") center / contain no-repeat;
+}
+.head-box:has(.head-detail) { height: auto; padding: 32px 15px 17px; }
+.head-box .head-detail { position: relative; left: 210px; top: 0; min-height: 132px; }
+.head-detail .desc { height: auto; }
+.head-box .data-box { position: relative; margin: 64px 0 0; top: 0; }
+.container .avatar-card .avatar-face.star5, .container .char-list .char-icon.star5 { background: linear-gradient(150deg,#ffd1bb,#f08ba6); }
+.container .avatar-card .avatar-face.star4, .container .char-list .char-icon.star4 { background: linear-gradient(150deg,#e6d9ff,#ac8bd9); }
+.container .avatar-card .avatar-face .avatar-level { background: #74385ee0; text-shadow: none; }
+.container .snapshot-diff .char-title .cons { background: var(--berry); color: white; }
+.container .snapshot-diff .stat-grid, .container .snapshot-diff .equip-row { background: #734d75; }
+.container .snapshot-diff .stat-cell .gold { color: #ffe3a9; }
+.container .snapshot-diff .stat-label { color: #ffe7f4; }
+.container .snapshot-diff .char-cont { background: #93638b; }
+.container .head-box .head-detail .name { text-shadow: 0 2px white; }
+.container .head-box .head-detail .desc { text-shadow: 0 1px 2px white; }
+#container .char-detail .weapon-info .star { filter: drop-shadow(0 1px 1px #b96075); }
+
+/* 星铁图鉴的介绍和基础属性随角色长度变化 */
+.sr-wiki .basic { height: auto; min-height: 510px; padding: 14px 0 10px; }
+.sr-wiki .basic .main-pic { position: absolute; top: 0; }
+.sr-wiki .basic > .detail { position: relative; inset: auto; margin-right: 26px; }
+.sr-wiki .basic .char-title { height: auto; padding: 0 0 7px; }
+.sr-wiki .basic .char-meta { padding: 0; width: 250px; margin-left: auto; }
+.sr-wiki .basic .char-desc { line-height: 1.5; margin-bottom: 0; max-width: 305px; text-align: left; }
+.sr-wiki .basic .material-list { left: 18px; bottom: 16px; width: 330px; }
+.sr-wiki .material-list > div { width: 64px; }
+.sr-wiki .material-list .item-title { width: 86px; }
+.container .cons-divider span { color: var(--berry); text-shadow: none; }
+.container .cons-divider:before, .container .cons-divider:after { border-color: #f5abca; }
+.char-detail .artis-list:has(.item:nth-child(6)) .item { width: calc(100% / 6); }
+.char-detail .talent-cont:has(.talent-item:nth-child(4)) .talent-item { width: 25%; }
+.char-detail .talent-cont:has(.talent-item:nth-child(4)) .talent-icon { width: 46px; height: 46px; margin: 14px auto 0; }
+.container .avatar-card .avatar-talent:has(.talent-t) { padding-inline: 3px; gap: 2px; }
+.container .avatar-card .avatar-talent:has(.talent-t) .talent-item { width: auto; flex: 1; margin: 0; font-size: 16px; }
+#profile-stat .char-list-item .talent-icon { background: radial-gradient(circle,#bc578e 42%,#ffbad4 45%,transparent 51%); }

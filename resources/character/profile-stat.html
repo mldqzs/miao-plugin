@@ -29,6 +29,7 @@
 </style>
 {{/if}}
 <link rel="stylesheet" type="text/css" href="{{_res_path}}/character/profile-stat.css" />
+<link rel="stylesheet" href="{{_res_path}}/common/kitty.css"/>
 {{/block}}
 
 {{block 'main'}}
@@ -175,12 +176,12 @@
       {{/if}}
       {{if hasArtiFilter}}
       <div>
-        圣遗物主词条筛选依据为喵喵通用圣遗物评分规则。
+        {{isSr?'遗器':'圣遗物'}}主词条筛选依据为喵喵通用{{isSr?'遗器':'圣遗物'}}评分规则。
       </div>
       {{/if}}
       {{if hasRoleFilter}}
       <div>
-        治疗/护盾/减抗/减防依据角色技能、固有天赋及已拥有角色当前命座提取（未拥有角色按 0 命判定）。
+        治疗/护盾/减抗/减防依据角色技能、固有天赋及已拥有角色当前{{isSr?'星魂':'命座'}}提取（未拥有角色按 0 {{isSr?'魂':'命'}}判定）。
       </div>
       {{/if}}
     </div>

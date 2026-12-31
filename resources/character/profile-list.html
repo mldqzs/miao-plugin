@@ -3,20 +3,24 @@
 {{block 'css'}}
 <link rel="stylesheet" type="text/css" href="{{_res_path}}/character/profile-detail.css"/>
 <link rel="stylesheet" type="text/css" href="{{_res_path}}/character/profile-list.css"/>
+<link rel="stylesheet" href="{{_res_path}}/common/kitty.css"/>
 {{/block}}
 
 
 {{block 'main'}}
+{{set isStarRail = game === 'sr' || elem === 'sr'}}
+{{set prefix = isStarRail ? '*' : '#'}}
+{{set relicName = isStarRail ? '遗器' : '圣遗物'}}
 <div class="profile-cont game-{{game}}">
   <div class="head-box">
-    <div class="title">#面板列表
+    <div class="title">{{prefix}}面板列表
       <div class="label">UID:{{uid}}</div>
     </div>
     {{if msg}}
     <div class="label">{{msg}}</div>
     {{/if}}
     {{if suggestChar}}
-    <div class="label">你可以使用<span>#{{suggestChar}}面板</span>、<span>#{{suggestChar}}伤害</span>、<span>#{{suggestChar}}圣遗物</span>命令来查看面板信息了</div>
+    <div class="label">你可以使用<span>{{prefix}}{{suggestChar}}面板</span>、<span>{{prefix}}{{suggestChar}}伤害</span>、<span>{{prefix}}{{suggestChar}}{{relicName}}</span>命令来查看面板信息了</div>
     {{/if}}
   </div>
   <div class="cont group-rank-tip {{groupRank?'has-rank':'no-rank'}}">
@@ -26,10 +30,10 @@
       {{else}}
       <span>
       <i class="group-rank-icon dmg-icon"></i>综合练度排名
-      <i class="group-rank-icon mark-icon"></i>圣遗物评分排名
+      <i class="group-rank-icon mark-icon"></i>{{relicName}}评分排名
     </span>
       <span class="rank-time">
-      排名：本群内 {{rankCfg.time}} 后，通过 #面板 命令查看过的角色数据
+      排名：本群内 {{rankCfg.time}} 后，通过 {{prefix}}面板 命令查看过的角色数据
     </span>
       {{/if}}
     </div>

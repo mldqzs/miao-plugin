@@ -2,6 +2,7 @@
 
 {{block 'css'}}
 <link rel="stylesheet" type="text/css" href="{{_res_path}}/wiki/character-talent.css"/>
+<link rel="stylesheet" href="{{_res_path}}/common/kitty.css"/>
 {{/block}}
 
 {{block 'main'}}
@@ -64,7 +65,7 @@
       {{if detail.talent[type+num]}}
       {{set minLv = game === 'gs' ? 6 : (type==='a' || type ==='a2' || type ==='me' || type ==='me2' || type==='mt' || type ==='mt1' || type ==='mt2' ? 1 : 6 )}}
       {{set maxLv = game === 'gs' ? 13 : (type==='a' || type ==='a2' || type ==='me' || type ==='me2' || type==='mt' || type ==='mt1' || type ==='mt2' ? 7 : 12 )}}
-      <% include(_tpl_path+'/talent-detail.html', [detail.talent[type+num], {_res_path,lvs,type,icon:imgs[type+num],minLv,maxLv,game}]) %>
+      <% include(_tpl_path+'/talent-detail.html', [detail.talent[type+num], {_res_path,lvs,type,icon:game === 'sr' && detail.talent[type+2] ? imgs[type] : (imgs[type+num] || imgs[type]),minLv,maxLv,game}]) %>
       {{/if}}
       {{/each}}
     </div>
